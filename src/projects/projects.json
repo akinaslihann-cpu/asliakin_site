@@ -1,0 +1,1 @@
+{ "tags": "project", "layout": "project.njk", "section": "/work/", "permalink": "/work/{{ page.fileSlug | slugify }}/" }
