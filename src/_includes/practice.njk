@@ -1,0 +1,16 @@
+---
+layout: base.njk
+---
+{% from "figure.njk" import figure %}
+<div class="pg top">
+  <header class="tb"><div class="tt"><h1>{% for l in (heading or title) | lines %}{{ l }}{% if not loop.last %}<br>{% endif %}{% endfor %}</h1><p class="sub">{{ subtitle }}</p></div>
+  <dl class="meta"><div><dt>Fields</dt><dd>{{ fields }}</dd></div></dl></header>
+  {{ content | safe }}
+  {%- for w in works %}
+  <section class="lead lead-side work">
+    <div class="note"><h2>{{ w.title }}</h2><p class="cap">{{ w.place }}{{ ', ' if w.place and w.year }}{{ w.year }}</p><p>{{ w.text }}</p>
+    {%- if w.url %}<ul class="one"><li><a href="{{ w.url }}"{% if w.url | isExternal %} target="_blank" rel="noopener"{% endif %}><span>{{ w.link_text or 'More' }}</span><span aria-hidden="true">{{ '↗' if w.url | isExternal else '→' }}</span></a></li></ul>{% endif %}</div>
+    {%- if w.image %}<div class="media-set n1">{{ figure(w) }}</div>{% endif %}
+  </section>
+  {%- endfor %}
+</div>

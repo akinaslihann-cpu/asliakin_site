@@ -1,0 +1,83 @@
+---
+layout: base.njk
+---
+{% from "figure.njk" import figure %}
+{%- set slug = page.fileSlug %}
+{%- set all = collections.project %}
+{%- set top = parent or slug %}
+{%- set kids = all | childrenOf(top) %}
+{%- set around = collections.work | neighbours(all, slug) %}
+{%- set num = collections.work | number(top) | pad %}
+{%- set heroDiagram = diagram and not lead %}
+<article class="pg">
+  <a class="back" href="{{ '/work/' + parent + '/' if parent else '/work/' }}">← {{ (all | bySlug(parent)).data.title if parent else 'Cultural Work' }}</a>
+  <header class="tb">
+    <div class="tt">
+      <p class="no">( {{ num }}{{ '.' + order if parent }} )</p>
+      <h1>{% for l in (heading or title) | lines %}{{ l }}{% if not loop.last %}<br>{% endif %}{% endfor %}</h1>
+      {% if subtitle %}<p class="sub">{{ subtitle }}</p>{% endif %}
+    </div>
+    <dl class="meta">
+      {%- for k, v in { Period: period, Institution: institution, Venue: venue, Scope: scope, Role: role } %}
+      {%- if v %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endif %}
+      {%- endfor %}
+    </dl>
+  </header>
+  {%- if kids.length %}
+  <nav class="tabs" aria-label="Pages of this project">
+    <a href="/work/{{ top }}/"{% if not parent %} aria-current="page"{% endif %}>Overview</a>
+    {%- for k in kids %}<a href="{{ k.url }}"{% if k.fileSlug == slug %} aria-current="page"{% endif %}>{{ k.data.tab or k.data.title }}</a>{% endfor %}
+  </nav>
+  {%- endif %}
+  <section class="lead lead-{{ 'text' if not lead and not heroDiagram else (images_layout or 'side') }}">
+    <div class="note">{{ content | safe }}</div>
+    {%- if lead %}
+    <div class="media-set n{{ lead.length }}">
+      {%- for m in lead %}
+      {%- if quote and loop.index == 2 %}<div class="qv"><p class="quote">{{ quote }}</p>{{ figure(m) }}</div>
+      {%- else %}{{ figure(m) }}{% endif %}
+      {%- endfor %}
+    </div>
+    {%- elif heroDiagram %}
+    <div class="hero-dg">{% include "diagram.njk" %}<p class="cap">{{ diagram_note }}</p></div>
+    {%- endif %}
+  </section>
+  {%- set showDiagram = diagram and lead %}
+  {%- if showDiagram or links %}
+  <section class="sec">
+    <div class="sl"><h2>{{ 'Notation' if showDiagram else links[0].title }}</h2>{% if showDiagram %}<span>{{ diagram_note }}</span>{% endif %}</div>
+    <div class="nt{{ '' if showDiagram else ' wide' }}">
+      {%- if showDiagram %}{% include "diagram.njk" %}{% endif %}
+      <div class="lk">
+        {%- for g in links %}
+        <div>
+          {%- if showDiagram or not loop.first %}<h3>{{ g.title }}</h3>{% endif %}
+          <ul>
+          {%- for i in g['items'] %}
+            <li>{% if i.url %}<a href="{{ i.url }}"{% if i.url | isExternal %} target="_blank" rel="noopener"{% endif %}><span>{{ i.text }}</span><span aria-hidden="true">{{ '↗' if i.url | isExternal else '→' }}</span></a>{% else %}{{ i.text }}{% endif %}</li>
+          {%- endfor %}
+          </ul>
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+  {%- endif %}
+  {%- if gallery %}
+  <section class="sec">
+    <div class="sl"><h2>Archive</h2><span>{{ gallery.length }} item{{ 's' if gallery.length > 1 }}</span></div>
+    <div class="gal">{% for m in gallery %}{{ figure(m) }}{% endfor %}</div>
+  </section>
+  {%- endif %}
+  {%- if credits %}
+  <section class="sec">
+    <div class="sl"><h2>Credits</h2></div>
+    <dl class="cr">{% for c in credits %}<div><dt>{{ c.role }}</dt><dd>{{ c.names }}</dd></div>{% endfor %}</dl>
+  </section>
+  {%- endif %}
+</article>
+<nav class="pf" aria-label="More projects">
+  <a href="{{ around.prev.url }}"><small>← Previous</small><span>{{ around.prev.data.title }}</span></a>
+  <a class="allp" href="/work/">All projects</a>
+  <a class="r" href="{{ around.next.url }}"><small>Next →</small><span>{{ around.next.data.title }}</span></a>
+</nav>

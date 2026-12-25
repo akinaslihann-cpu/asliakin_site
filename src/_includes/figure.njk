@@ -1,0 +1,15 @@
+{%- macro figure(m, extra) -%}
+{%- set r = m.image | ratio -%}
+<figure class="fig" style="--r:{{ r }}{{ ';--w:' + m.width if m.width }}">
+{%- if m.video and (m.video | isExternal) %}
+  <button class="media play" data-embed="{{ m.video | embed }}" aria-label="Play video: {{ m.caption or 'video' }}"><img src="{{ m.image }}" alt="{{ m.alt or '' }}" data-fx eleventy:sizes="(min-width: 900px) 60vw, 100vw"><span class="play-mark" aria-hidden="true"></span></button>
+{%- elif m.video %}
+  <div class="media"><video controls playsinline preload="none" poster="{{ m.image }}" src="{{ m.video }}"></video></div>
+{%- else %}
+  <button class="media" data-zoom aria-label="Enlarge: {{ m.caption or 'image' }}"><img src="{{ m.image }}" alt="{{ m.alt or m.caption or '' }}" data-fx eleventy:sizes="(min-width: 900px) 60vw, 100vw"></button>
+{%- endif %}
+{%- if m.caption %}
+  <figcaption>{{ m.caption }}{% if m.video and (m.video | isExternal) %} <a href="{{ m.video }}" target="_blank" rel="noopener">Open in a new tab ↗</a>{% endif %}</figcaption>
+{%- endif %}
+</figure>
+{%- endmacro -%}

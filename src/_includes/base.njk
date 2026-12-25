@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- set t = title or site.name %}
+<title>{% if t == site.name %}{{ t }}{% else %}{{ t }} | {{ site.name }}{% endif %}</title>
+<meta name="description" content="{{ (subtitle + '. ' + (role or '')) if parent or diagram else (description or site.description) }}">
+<meta property="og:title" content="{{ t }}">
+<meta property="og:type" content="website">
+<meta property="og:description" content="{{ subtitle or site.description }}">
+{%- set og = lead[0].image if lead else '/images/home-cultural-work.jpg' %}
+{% if build.url %}<meta property="og:image" content="{{ build.url }}{{ og }}">
+<link rel="canonical" href="{{ build.url }}{{ page.url }}">{% endif %}
+<meta name="theme-color" content="{{ background or '#f7f4ee' }}">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/newsreader-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body{% if background %} class="tinted" style="--paper:{{ background }}"{% endif %}>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd">
+  <a class="brand" href="/">{{ site.name }}</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    {%- for n in nav %}
+    <a href="{{ n.url }}"{% if section == n.url or page.url == n.url %} aria-current="{{ 'page' if page.url == n.url else 'true' }}"{% endif %}>{{ n.text }}</a>
+    {%- endfor %}
+  </nav>
+</header>
+<main id="main">
+{{ content | safe }}
+</main>
+<dialog class="zoom" aria-label="Enlarged image"><button class="zoom-close">Close</button><img alt=""></dialog>
+<script type="module" src="/assets/main.js"></script>
+</body>
+</html>

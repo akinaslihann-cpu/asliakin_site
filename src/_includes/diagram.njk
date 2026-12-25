@@ -1,0 +1,5 @@
+{%- set dg = diagrams[diagram] %}
+<div class="dg" data-dg="{{ diagram }}" style="--dw:{{ dg.w }};--dh:{{ dg.h }}" role="img" aria-label="Notation: {{ diagram_note }}{% for l in dg.labels %}{{ ': ' if loop.first else ', ' }}{{ l.text }}{% endfor %}">
+{% include "diagrams/" + diagram + ".svg" %}
+{%- for l in dg.labels %}<span class="dl" aria-hidden="true" style="left:{{ (l.x / dg.w * 100) | round(2) }}%;top:{{ ((l.y - 10) / dg.h * 100) | round(2) }}%;--a:{{ l.a }}">{{ l.text }}</span>{% endfor %}
+</div>

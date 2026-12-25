@@ -1,0 +1,17 @@
+---
+layout: base.njk
+---
+<div class="pg top about">
+  <div class="ab-top">
+    <h1>{{ title }}</h1>
+    <p class="co">[ {{ site.coordinates[0] }}<br>&nbsp;&nbsp;{{ site.coordinates[1] }} ]</p>
+    <svg viewBox="350 160 460 262" aria-hidden="true"><g fill="none" stroke="#22201d" stroke-width="1.1"><path class="line" pathLength="1" d="M360 410C520 330 760 300 800 220C820 150 660 190 650 300C646 350 680 380 712 386"/><circle cx="360" cy="410" r="5" fill="#22201d"/><circle cx="712" cy="386" r="5" fill="#22201d"/></g></svg>
+    <p class="intro-l">{{ intro }}</p>
+  </div>
+  <div class="ab-mid">
+    <div class="im"><img src="{{ image_left }}" alt="" data-fx></div>
+    <ul>{% for f in fields %}<li>{{ f }}</li>{% endfor %}</ul>
+    <div class="im"><img src="{{ image_right }}" alt="" data-fx></div>
+  </div>
+  <div class="ab-txt">{{ content | safe }}</div>
+</div>
