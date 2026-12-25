@@ -1,0 +1,13 @@
+---
+layout: base.njk
+title: Cultural Work, index
+section: /work/
+permalink: /work/list/
+---
+{% include "views.njk" %}
+<div class="pg top"><h1>Cultural<br>Work</h1>
+<ol class="rows idx">
+{%- for p in collections.work %}
+  <li><a href="{{ p.url }}"><small>{{ loop.index | pad }}</small><span class="ti">{{ p.data.title }}</span><span class="ro">{{ p.data.role }}</span><span class="pe">{{ p.data.period | shortPeriod }}</span><span class="ar" aria-hidden="true">→</span></a></li>
+{%- endfor %}
+</ol></div>

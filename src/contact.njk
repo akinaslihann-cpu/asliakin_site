@@ -1,0 +1,12 @@
+---
+layout: base.njk
+title: Contact
+permalink: /contact/
+---
+<div class="pg top contact"><h1>Contact</h1>
+<svg viewBox="830 290 540 340" aria-hidden="true"><g fill="none" stroke="#22201d" stroke-width="1.1"><ellipse class="line" pathLength="1" cx="1080" cy="420" rx="230" ry="104" transform="rotate(-5 1080 420)"/><ellipse class="line" pathLength="1" cx="1130" cy="500" rx="226" ry="108" transform="rotate(-15 1130 500)"/><circle cx="1116" cy="316" r="5" fill="#22201d"/></g></svg>
+<dl class="cr">
+<div><dt>E-mail</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
+{% if site.instagram %}<div><dt>Instagram</dt><dd><a href="https://www.instagram.com/{{ site.instagram }}/" target="_blank" rel="noopener">@{{ site.instagram }}</a></dd></div>{% endif %}
+<div><dt>Based in</dt><dd>{{ site.city }}</dd></div>
+</dl></div>

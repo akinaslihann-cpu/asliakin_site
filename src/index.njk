@@ -1,0 +1,16 @@
+---
+layout: base.njk
+permalink: /
+---
+<div class="stage home" style="--h:828">
+  <svg class="draw" viewBox="0 72 1440 828" aria-hidden="true"><g fill="none" stroke="#22201d" stroke-width="1.3"><path class="line" pathLength="1" d="M590 548C632 440 706 332 802 276"/><circle cx="590" cy="548" r="5" fill="#22201d"/><path d="M1362 112h14M1369 105v14M1013 850h14M1020 843v14"/></g></svg>
+  <p class="co at" style="--x:64;--y:104">[ {{ site.coordinates[0] }}<br>&nbsp;&nbsp;{{ site.coordinates[1] }} ]</p>
+  <h1 class="xl at" style="--x:64;--y:196">{% for w in site.name.split(' ') %}{{ w }}{% if not loop.last %}<br>{% endif %}{% endfor %}</h1>
+  <a class="card at c1" href="/work/" style="--x:800;--y:136;--iw:576;--ih:340"><img src="/images/home-cultural-work.jpg" alt="" data-fx eleventy:loading="eager"><span>Cultural Work →</span></a>
+  <a class="card at c2" href="/about/" style="--x:504;--y:592;--iw:72;--ih:232"><img src="/images/home-about.jpg" alt="" data-fx><span>About →</span></a>
+  <a class="card at c3" href="/practice/" style="--x:600;--y:592;--iw:368;--ih:232"><img src="/images/home-artistic-practice.jpg" alt="" data-fx><span>Artistic Practice →</span></a>
+  <a class="card at c4" href="/work/landscape/" style="--x:1060;--y:592;--iw:316;--ih:232"><svg viewBox="0 0 316 232" aria-hidden="true"><g fill="none" stroke="#22201d" stroke-width="1.1"><ellipse cx="142" cy="92" rx="138" ry="62" transform="rotate(-4 142 92)"/><ellipse cx="178" cy="136" rx="134" ry="66" transform="rotate(-14 178 136)"/><circle cx="164" cy="72" r="5" fill="#22201d"/></g></svg><span>Landscape →</span></a>
+  <ul class="menu at" style="--x:64;--y:584">
+    {%- for u in ['/work/', '/practice/', '/about/', '/cv/', '/contact/'] %}{% for n in nav %}{% if n.url == u %}<li><a href="{{ n.url }}"><i aria-hidden="true">→</i>{{ n.text }}</a></li>{% endif %}{% endfor %}{% endfor %}
+  </ul>
+</div>

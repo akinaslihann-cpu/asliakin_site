@@ -1,0 +1,13 @@
+---
+layout: base.njk
+title: CV
+subtitle: Selected roles in cultural work
+permalink: /cv/
+---
+{%- set c = collections.work | cv %}
+{%- macro row(p) %}<li><a href="{{ p.url }}"><span class="pe">{{ p.data.period | shortPeriod }}</span><span class="ti">{{ p.data.title }}</span><span class="ro">{{ p.data.role }}</span><span class="in">{{ p.data.place or p.data.institution or p.data.venue }}</span><span class="ar" aria-hidden="true">→</span></a></li>{% endmacro %}
+<div class="pg top"><h1>CV</h1><p class="sub">{{ subtitle }}</p>
+<ul class="rows cv">{% for p in c.dated %}{{ row(p) }}{% endfor %}</ul>
+{% if c.rest.length %}<h2 class="grp">Further roles</h2>
+<ul class="rows cv">{% for p in c.rest %}{{ row(p) }}{% endfor %}</ul>{% endif %}
+</div>

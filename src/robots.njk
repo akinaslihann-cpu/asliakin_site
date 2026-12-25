@@ -1,0 +1,6 @@
+---
+permalink: /robots.txt
+---
+User-agent: *
+Allow: /
+{% if build.url %}Sitemap: {{ build.url }}/sitemap.xml{% endif %}

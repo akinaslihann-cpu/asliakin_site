@@ -1,0 +1,27 @@
+---
+layout: base.njk
+title: Cultural Work
+section: /work/
+permalink: /work/
+---
+{%- set m = collections.work | mapLayout(map) %}
+{% include "views.njk" %}
+<div class="stage map" style="--h:{{ m.height - 72 }}">
+  <svg class="draw" viewBox="0 72 1440 {{ m.height - 72 }}" aria-hidden="true"><g fill="none" stroke="#22201d" stroke-width="1.1">
+    <g stroke-dasharray="3 5">{% for d in m.paths %}<path d="{{ d }}"/>{% endfor %}</g>
+    <g class="globe"><circle cx="620" cy="570" r="80" fill="#f7f4ee"/><ellipse cx="620" cy="570" rx="24" ry="80"/><ellipse cx="620" cy="570" rx="50" ry="80"/><ellipse cx="620" cy="570" rx="70" ry="80"/><path d="M620 490v160M540 570h160M545 542h150M545 598h150M561 516h118M561 624h118"/></g>
+    <path d="M323 470h14M330 463v14M993 880h14M1000 873v14M893 1040h14M900 1033v14"/>
+  </g></svg>
+  <h1 class="lg at" style="--x:64;--y:120">Cultural<br>Work</h1>
+  <p class="intro at" style="--x:470;--y:132">Museum programmes, cultural production, collective initiatives &amp; artistic collaborations.</p>
+  <ul class="nodes">
+  {%- for p in collections.work %}
+  {%- set xy = m.pos[p.fileSlug] %}
+  {%- set th = p.data.thumb or (p.data.lead[0].image if p.data.lead) %}
+    <li class="at" style="--x:{{ xy[0] }};--y:{{ xy[1] }}"><a class="node" href="{{ p.url }}">
+      <span class="th{{ '' if th else ' none' }}">{% if th %}<img src="{{ th }}" alt="" data-fx eleventy:widths="280,480" eleventy:sizes="(min-width: 900px) 160px, 45vw">{% endif %}</span>
+      <span class="nl"><small>{{ loop.index | pad }}</small><strong>{{ p.data.title }}</strong>{% if p.data.map_note %}<small>{{ p.data.map_note }}</small>{% endif %}{% if p.data.period %}<small>{{ p.data.period | shortPeriod }}</small>{% endif %}</span>
+    </a></li>
+  {%- endfor %}
+  </ul>
+</div>
