@@ -1,0 +1,7 @@
+[
+  { "text": "About", "url": "/about/" },
+  { "text": "Cultural Work", "url": "/work/" },
+  { "text": "Artistic Practice", "url": "/practice/" },
+  { "text": "CV", "url": "/cv/" },
+  { "text": "Contact", "url": "/contact/" }
+]

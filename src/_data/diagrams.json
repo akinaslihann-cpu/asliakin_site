@@ -1,0 +1,385 @@
+{
+ "sky": {
+  "w": 644,
+  "h": 300,
+  "labels": [
+   {
+    "text": "the orchestra plays",
+    "x": 8,
+    "y": 262,
+    "a": 0
+   },
+   {
+    "text": "gauze is wound",
+    "x": 330,
+    "y": 262,
+    "a": 0.5
+   },
+   {
+    "text": "silence",
+    "x": 636,
+    "y": 262,
+    "a": 1
+   }
+  ]
+ },
+ "bag": {
+  "w": 644,
+  "h": 300,
+  "labels": [
+   {
+    "text": "standing",
+    "x": 48,
+    "y": 262,
+    "a": 0.5
+   },
+   {
+    "text": "folding",
+    "x": 303,
+    "y": 262,
+    "a": 0.5
+   },
+   {
+    "text": "resting",
+    "x": 558,
+    "y": 262,
+    "a": 0.5
+   }
+  ]
+ },
+ "arising": {
+  "w": 644,
+  "h": 300,
+  "labels": [
+   {
+    "text": "visitor contributions",
+    "x": 8,
+    "y": 262,
+    "a": 0
+   },
+   {
+    "text": "organised and archived",
+    "x": 318,
+    "y": 262,
+    "a": 0
+   }
+  ]
+ },
+ "yoko": {
+  "w": 644,
+  "h": 300,
+  "labels": [
+   {
+    "text": "Sky Piece",
+    "x": 322,
+    "y": 130,
+    "a": 0.5
+   },
+   {
+    "text": "Bag Piece",
+    "x": 182,
+    "y": 262,
+    "a": 0.5
+   },
+   {
+    "text": "Arising",
+    "x": 462,
+    "y": 262,
+    "a": 0.5
+   },
+   {
+    "text": "participation",
+    "x": 322,
+    "y": 192,
+    "a": 0.5
+   }
+  ]
+ },
+ "lacy": {
+  "w": 644,
+  "h": 300,
+  "labels": [
+   {
+    "text": "nearly 500 questions",
+    "x": 104,
+    "y": 262,
+    "a": 0.5
+   },
+   {
+    "text": "one performance",
+    "x": 326,
+    "y": 262,
+    "a": 0.5
+   },
+   {
+    "text": "one archive",
+    "x": 554,
+    "y": 262,
+    "a": 0.5
+   }
+  ]
+ },
+ "sahne": {
+  "w": 644,
+  "h": 300,
+  "labels": [
+   {
+    "text": "2025 season",
+    "x": 26,
+    "y": 270,
+    "a": 0
+   },
+   {
+    "text": "2026 season",
+    "x": 618,
+    "y": 270,
+    "a": 1
+   },
+   {
+    "text": "stage",
+    "x": 448,
+    "y": 36,
+    "a": 0
+   }
+  ]
+ },
+ "impro": {
+  "w": 644,
+  "h": 300,
+  "labels": [
+   {
+    "text": "39 countries",
+    "x": 8,
+    "y": 276,
+    "a": 0
+   },
+   {
+    "text": "around 200 artists",
+    "x": 322,
+    "y": 276,
+    "a": 0.5
+   },
+   {
+    "text": "Istanbul",
+    "x": 636,
+    "y": 276,
+    "a": 1
+   }
+  ]
+ },
+ "learning": {
+  "w": 872,
+  "h": 430,
+  "labels": [
+   {
+    "text": "children",
+    "x": 206,
+    "y": 60,
+    "a": 1
+   },
+   {
+    "text": "families",
+    "x": 666,
+    "y": 60,
+    "a": 0
+   },
+   {
+    "text": "adults",
+    "x": 586,
+    "y": 360,
+    "a": 0
+   }
+  ]
+ },
+ "klee": {
+  "w": 644,
+  "h": 300,
+  "labels": [
+   {
+    "text": "01  herbarium",
+    "x": 96,
+    "y": 262,
+    "a": 0.5
+   },
+   {
+    "text": "02  felt wall",
+    "x": 324,
+    "y": 262,
+    "a": 0.5
+   },
+   {
+    "text": "03  sound and music",
+    "x": 549,
+    "y": 262,
+    "a": 0.5
+   }
+  ]
+ },
+ "keter": {
+  "w": 644,
+  "h": 300,
+  "labels": [
+   {
+    "text": "play",
+    "x": 120,
+    "y": 40,
+    "a": 0.5
+   },
+   {
+    "text": "materials",
+    "x": 528,
+    "y": 40,
+    "a": 0.5
+   },
+   {
+    "text": "one shared figure",
+    "x": 322,
+    "y": 276,
+    "a": 0.5
+   }
+  ]
+ },
+ "suare": {
+  "w": 644,
+  "h": 300,
+  "labels": [
+   {
+    "text": "screen",
+    "x": 8,
+    "y": 262,
+    "a": 0
+   },
+   {
+    "text": "audience",
+    "x": 342,
+    "y": 262,
+    "a": 0.5
+   },
+   {
+    "text": "programme",
+    "x": 636,
+    "y": 262,
+    "a": 1
+   }
+  ]
+ },
+ "nactrl": {
+  "w": 644,
+  "h": 300,
+  "labels": [
+   {
+    "text": "4 performances",
+    "x": 8,
+    "y": 276,
+    "a": 0
+   },
+   {
+    "text": "around 30 artists",
+    "x": 322,
+    "y": 276,
+    "a": 0.5
+   },
+   {
+    "text": "3 open classes",
+    "x": 636,
+    "y": 276,
+    "a": 1
+   }
+  ]
+ },
+ "boun": {
+  "w": 644,
+  "h": 300,
+  "labels": [
+   {
+    "text": "2021",
+    "x": 20,
+    "y": 152,
+    "a": 0.5
+   },
+   {
+    "text": "open call",
+    "x": 150,
+    "y": 88,
+    "a": 0.5
+   },
+   {
+    "text": "YUVA 2022",
+    "x": 262,
+    "y": 88,
+    "a": 0.5
+   },
+   {
+    "text": "House of Spring",
+    "x": 636,
+    "y": 70,
+    "a": 1
+   },
+   {
+    "text": "public dialogue",
+    "x": 636,
+    "y": 162,
+    "a": 1
+   },
+   {
+    "text": "collective practice",
+    "x": 636,
+    "y": 256,
+    "a": 1
+   }
+  ]
+ },
+ "unbound": {
+  "w": 644,
+  "h": 300,
+  "labels": [
+   {
+    "text": "art",
+    "x": 44,
+    "y": 48,
+    "a": 0.5
+   },
+   {
+    "text": "ecology",
+    "x": 36,
+    "y": 212,
+    "a": 0.5
+   },
+   {
+    "text": "social inquiry",
+    "x": 490,
+    "y": 48,
+    "a": 0
+   },
+   {
+    "text": "collective learning",
+    "x": 490,
+    "y": 212,
+    "a": 0
+   }
+  ]
+ },
+ "obur": {
+  "w": 872,
+  "h": 400,
+  "labels": []
+ },
+ "bogaz": {
+  "w": 644,
+  "h": 300,
+  "labels": [
+   {
+    "text": "the steps",
+    "x": 8,
+    "y": 262,
+    "a": 0
+   },
+   {
+    "text": "the Bosphorus",
+    "x": 636,
+    "y": 262,
+    "a": 1
+   }
+  ]
+ }
+}
