@@ -1,0 +1,135 @@
+# app.pagescms.org düzenleme panelinin ayarları.
+media:
+  input: src/images
+  output: /images
+  categories: [image]
+content:
+  - name: projects
+    label: Projeler
+    type: collection
+    path: src/projects
+    extension: md
+    format: yaml-frontmatter
+    filename: "{fields.title}.md"
+    view:
+      primary: title
+      fields: [title, order, period, role]
+      sort: [order]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Proje adı, type: string, required: true }
+      - { name: heading, label: Sayfa başlığı (satır bölmek için), type: text }
+      - { name: order, label: Sıra, type: number, required: true }
+      - { name: parent, label: "Üst proje (alt sayfaysa, örnek: yoko-ono)", type: string }
+      - { name: tab, label: Alt sayfa sekme adı, type: string }
+      - { name: subtitle, label: Alt başlık, type: string }
+      - { name: period, label: Tarih, type: string }
+      - { name: institution, label: Kurum, type: string }
+      - { name: venue, label: Mekân, type: string }
+      - { name: scope, label: Kapsam, type: string }
+      - { name: role, label: Rol, type: string }
+      - { name: place, label: "CV'de görünen yer", type: string }
+      - { name: map_note, label: Haritadaki kısa not, type: string }
+      - { name: thumb, label: Haritadaki küçük görsel, type: image }
+      - { name: background, label: "Zemin rengi (örnek: #ffdd58)", type: string }
+      - { name: quote, label: Büyük alıntı, type: string }
+      - name: images_layout
+        label: Açılış görsellerinin dizilişi
+        type: select
+        options:
+          values:
+            - { label: Yan yana, value: side }
+            - { label: Biri büyük, value: stack }
+            - { label: Dört görsel tam genişlik, value: grid }
+      - name: lead
+        label: Açılış görselleri ve videolar
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Görsel, type: image, required: true }
+          - { name: caption, label: Açıklama, type: string }
+          - { name: video, label: "Video bağlantısı (YouTube, Vimeo, Drive)", type: string }
+          - { name: width, label: "Genişlik payı (isteğe bağlı)", type: number }
+      - { name: body, label: Metin, type: rich-text }
+      - { name: diagram, label: Çizim, type: string }
+      - { name: diagram_note, label: Çizim notu, type: string }
+      - name: links
+        label: Bağlantı grupları
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Grup adı, type: string }
+          - name: items
+            label: Satırlar
+            type: object
+            list: true
+            fields:
+              - { name: text, label: Yazı, type: string }
+              - { name: url, label: Adres (boş kalabilir), type: string }
+      - name: gallery
+        label: Arşiv görselleri
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Görsel, type: image, required: true }
+          - { name: caption, label: Açıklama, type: string }
+      - name: credits
+        label: Künye
+        type: object
+        list: true
+        fields:
+          - { name: role, label: Görev, type: string }
+          - { name: names, label: İsimler, type: string }
+  - name: about
+    label: About
+    type: file
+    path: src/about.md
+    format: yaml-frontmatter
+    fields:
+      - { name: layout, type: string, hidden: true }
+      - { name: permalink, type: string, hidden: true }
+      - { name: title, label: Başlık, type: string }
+      - { name: intro, label: Giriş paragrafı, type: text }
+      - { name: body, label: Alttaki paragraflar, type: rich-text }
+      - { name: fields, label: Alanlar, type: string, list: true }
+      - { name: image_left, label: Büyük görsel, type: image }
+      - { name: image_right, label: Küçük görsel, type: image }
+  - name: practice
+    label: Artistic Practice
+    type: file
+    path: src/practice.md
+    format: yaml-frontmatter
+    fields:
+      - { name: layout, type: string, hidden: true }
+      - { name: permalink, type: string, hidden: true }
+      - { name: title, label: Başlık, type: string }
+      - { name: heading, label: Sayfa başlığı (satır bölmek için), type: text }
+      - { name: subtitle, label: Alt başlık, type: string }
+      - { name: fields, label: Alanlar, type: string }
+      - name: works
+        label: İşler
+        type: object
+        list: true
+        fields:
+          - { name: title, label: İş adı, type: string }
+          - { name: year, label: Yıl, type: string }
+          - { name: place, label: Yer, type: string }
+          - { name: text, label: Metin, type: text }
+          - { name: image, label: Görsel, type: image }
+          - { name: caption, label: Görsel açıklaması, type: string }
+          - { name: video, label: Video bağlantısı, type: string }
+          - { name: url, label: Bağlantı, type: string }
+          - { name: link_text, label: Bağlantı yazısı, type: string }
+      - { name: body, label: Üstteki metin (isteğe bağlı), type: rich-text }
+  - name: site
+    label: İletişim ve site bilgileri
+    type: file
+    path: src/_data/site.json
+    format: json
+    fields:
+      - { name: name, label: İsim, type: string }
+      - { name: description, label: Google'da görünen açıklama, type: text }
+      - { name: email, label: E-posta, type: string }
+      - { name: instagram, label: Instagram kullanıcı adı (@ olmadan), type: string }
+      - { name: city, label: Şehir, type: string }
+      - { name: coordinates, label: Koordinat, type: string, list: true }
