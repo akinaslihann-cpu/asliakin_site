@@ -18,8 +18,6 @@ links:
   - text: Children’s workshops
   - text: Public engagement
   - text: Educational materials
-  - text: 'Related: Paul Klee learning stations'
-    url: /work/paul-klee/
 - title: Sources
   items:
   - text: Learning resources & workshops, SSM

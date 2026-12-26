@@ -1,4 +1,6 @@
 ---
+permalink: false
+eleventyExcludeFromCollections: true
 title: Paul Klee
 order: 6
 subtitle: Interactive Learning & Experience Design

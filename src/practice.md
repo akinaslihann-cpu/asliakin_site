@@ -5,7 +5,8 @@ heading: |-
   Artistic
   Practice
 subtitle: The body, space, collective memory and everyday life
-permalink: /practice/
+permalink: false
+eleventyExcludeFromCollections: true
 fields: Performance, installation, audiovisual media, creative coding
 works:
   - title: YUVA / HOME

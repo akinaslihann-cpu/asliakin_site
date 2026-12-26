@@ -5,7 +5,6 @@
     "muzede-sahne": [1036, 300],
     "improdancefest": [740, 440],
     "ssm-learning": [104, 640],
-    "paul-klee": [64, 480],
     "keter-lilik": [1036, 540],
     "danish-cultural-institute": [372, 946],
     "muzede-suare": [1036, 760],
@@ -16,7 +15,7 @@
     "bogazi-izledim": [1036, 930]
   },
   "chains": [
-    ["yoko-ono", "suzanne-lacy", "paul-klee", "ssm-learning", "unbound-academy", "danish-cultural-institute", "bounsergi", "obur-sonsuza-kadar"],
+    ["yoko-ono", "suzanne-lacy", "ssm-learning", "unbound-academy", "danish-cultural-institute", "bounsergi", "obur-sonsuza-kadar"],
     ["yoko-ono", "muzede-sahne", "improdancefest", "keter-lilik", "na-ctrl", "muzede-suare", "bogazi-izledim"]
   ]
 }
