@@ -95,9 +95,9 @@ content:
       - { name: image_left, label: Büyük görsel, type: image }
       - { name: image_right, label: Küçük görsel, type: image }
   - name: practice
-    label: Artistic Practice
+    label: Artistic Practice (Draft)
     type: file
-    path: src/practice.md
+    path: drafts/practice.md
     format: yaml-frontmatter
     fields:
       - { name: layout, type: string, hidden: true }

@@ -3,27 +3,55 @@ layout: base.njk
 title: Cultural Work, landscape
 section: /work/
 permalink: /work/landscape/
-points:
-  - { slug: yoko-ono, x: 778, y: 249, image: /images/landscape-peace.jpg, ix: 850, iy: 158, w: 176, h: 84 }
-  - { slug: suzanne-lacy, x: 1068, y: 329, image: /images/landscape-crowd.jpg, ix: 1180, iy: 236, w: 150, h: 76 }
-  - { slug: muzede-sahne, x: 638, y: 439, image: /images/muzede-sahne-01.jpg, ix: 880, iy: 412, w: 190, h: 108 }
-  - { slug: improdancefest, x: 798, y: 547 }
-  - { slug: na-ctrl, x: 638, y: 689, image: /images/landscape-grid.jpg, ix: 700, iy: 742, w: 160, h: 88 }
-  - { slug: bounsergi, x: 1008, y: 699 }
-  - { slug: unbound-academy, x: 918, y: 849, image: /images/landscape-stairs.jpg, ix: 1150, iy: 806, w: 226, h: 114 }
 ---
 {% include "views.njk" %}
-<div class="stage land" style="--h:938">
-  <svg class="draw" viewBox="0 72 1440 938" aria-hidden="true"><g fill="none" stroke="#22201d" stroke-width="1.1"><g stroke-dasharray="2 3"><path d="M764 268C690 300 720 330 800 322C900 312 1010 300 1054 348C1060 420 960 392 840 392C720 392 620 410 624 458C630 520 770 490 784 566C790 640 640 640 624 708C620 760 660 780 700 786"/><path d="M994 718C1000 780 880 790 870 830C860 860 880 868 904 868"/></g><g fill="#22201d" stroke="none"><circle cx="764" cy="268" r="5"/><circle cx="1054" cy="348" r="5"/><circle cx="624" cy="458" r="5"/><circle cx="784" cy="566" r="5"/><circle cx="624" cy="708" r="5"/><circle cx="994" cy="718" r="5"/><circle cx="904" cy="868" r="5"/><circle cx="302" cy="802" r="5"/></g><circle cx="190" cy="850" r="120"/><ellipse cx="381" cy="802" rx="79" ry="88"/></g></svg>
-  <h1 class="xl at" style="--x:64;--y:120">Cultural<br>Work</h1>
-  <div class="hall at" style="--x:64;--y:352;--iw:480;--ih:237"><img src="/images/landscape-hall.jpg" alt="" data-fx><i></i></div>
-  <p class="lt at" style="--x:64;--y:628">A living archive of projects, encounters and long-term collaborations in art, performance and education.</p>
-  <ul class="fields at" style="--x:112;--y:770"><li>Exhibition</li><li>Performance</li><li>Education</li><li>Collaboration</li><li>Research</li><li>Archive</li></ul>
-  <div class="ivy at" style="--x:360;--y:764;--iw:184;--ih:172"><img src="/images/landscape-ivy.jpg" alt="" data-fx></div>
-  <ul class="names">
-  {%- for i in points %}{% set p = collections.project | bySlug(i.slug) %}{% if p %}
-    <li>{% if i.image %}<a class="at pic" tabindex="-1" aria-hidden="true" href="{{ p.url }}" style="--x:{{ i.ix }};--y:{{ i.iy }};--iw:{{ i.w }};--ih:{{ i.h }}"><img src="{{ i.image }}" alt="" data-fx eleventy:widths="280,480"></a>{% endif %}<a class="at nm" href="{{ p.url }}" style="--x:{{ i.x }};--y:{{ i.y }}">{{ p.data.title }}</a></li>
-  {%- endif %}{% endfor %}
-  </ul>
-  <a class="alll" href="/work/list/">All {{ collections.work.length }} projects →</a>
+<div class="landscape-archive">
+  <div class="landscape-controls">
+    <p id="landscape-instructions">Landscape / {{ collections.work.length | pad }} projects <span>·</span> Scroll right to explore</p>
+    <div class="landscape-actions">
+      <button type="button" data-land-prev aria-label="Scroll left">←</button>
+      <button type="button" data-land-next aria-label="Scroll right">→</button>
+    </div>
+  </div>
+  <div class="landscape-scroll" tabindex="0" role="region" aria-label="Horizontal cultural work archive" aria-describedby="landscape-instructions">
+    <div class="landscape-track">
+      <section class="landscape-start">
+        <p class="landscape-kicker">A cultural archive / 01—{{ collections.work.length | pad }}</p>
+        <h1>Cultural<br>Work</h1>
+        <div class="landscape-intro-image"><img src="/images/landscape-hall.jpg" alt="" data-fx></div>
+        <p>A living archive of projects, encounters and long-term collaborations in art, performance and education.</p>
+        <ul class="landscape-fields"><li>Exhibition</li><li>Performance</li><li>Education</li><li>Collaboration</li><li>Research</li><li>Archive</li></ul>
+        <span class="landscape-start-arrow" aria-hidden="true">→</span>
+      </section>
+      <ol class="landscape-nodes">
+        {% for p in collections.work %}
+        {% set th = p.data.thumb or (p.data.lead[0].image if p.data.lead) %}
+        <li class="landscape-node">
+          <svg class="landscape-connection" viewBox="0 0 340 600" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 300 C85 300 90 136 170 136 S255 300 340 300" class="route-a"/>
+            <path d="M0 300 C85 300 90 354 170 354 S255 300 340 300" class="route-b"/>
+            <path d="M0 300 C85 300 90 226 170 226 S255 300 340 300" class="route-c"/>
+            <circle cx="170" cy="136" r="4" class="route-a"/>
+            <circle cx="170" cy="354" r="4" class="route-b"/>
+            <circle cx="170" cy="226" r="4" class="route-c"/>
+          </svg>
+          <a class="landscape-entry" href="{{ p.url }}">
+            <span class="landscape-node-meta"><span>{{ loop.index | pad }} / {{ collections.work.length | pad }}</span><span>{{ p.data.period | shortPeriod }}</span></span>
+            <span class="landscape-thumb">
+              {% if th %}<img src="{{ th }}" alt="" data-fx eleventy:widths="280,480" eleventy:sizes="260px">
+              {% else %}
+              <svg viewBox="0 0 260 136" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".8"><ellipse cx="130" cy="68" rx="78" ry="43" transform="rotate(-24 130 68)"/><ellipse cx="130" cy="68" rx="78" ry="43" transform="rotate(24 130 68)" stroke-dasharray="3 4"/><circle cx="130" cy="68" r="31"/><path d="M30 68H230M130 14V122"/></g><circle cx="130" cy="68" r="3" fill="currentColor"/></svg>
+              {% endif %}
+            </span>
+            <span class="landscape-name">{{ p.data.title }} <i aria-hidden="true">↗</i></span>
+            <span class="landscape-caption">{{ p.data.map_note or p.data.subtitle or p.data.role }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ol>
+      <div class="landscape-end"><span class="landscape-kicker">End of current archive</span><a href="/work/list/">View all projects →</a><a href="/work/">Return to map →</a></div>
+    </div>
+  </div>
+  <div class="landscape-progress" aria-hidden="true"><span></span></div>
+  <p class="landscape-foot">Follow the path, open any project, or switch to <a href="/work/list/">Index ↗</a>.</p>
 </div>
