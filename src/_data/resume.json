@@ -2,15 +2,23 @@
   "profile": "Cultural programmer and arts producer with a BA in Sociology from Boğaziçi University and experience across museums, international festivals and independent arts initiatives. My work focuses on museum learning, cultural programming and artistic production, with experience in artist relations, institutional partnerships, grant administration and production planning.",
   "experience": [
     {
-      "period": "January 2025–Present",
+      "period": "October 2026–Present",
       "title": "Sakıp Sabancı Museum",
-      "role": "Learning Department · Assistant Expert",
-      "description": "Currently develop exhibition-related learning programmes, creative workshops and educational materials for children, families and adults, adapting formats to audience and accessibility needs. Previously worked in the museum’s Events Department, coordinating Müzede Sahne, Müzede Suare, Müzede Yoga, artist talks and exhibition-linked performances, including artist and technical team liaison, scheduling, rehearsals, backstage operations, audience flow, contracts, procurement, travel and documentation.",
+      "role": "Learning Programmes Department · Assistant Expert",
+      "description": "Develop and coordinate exhibition-related learning programmes, creative workshops and educational materials for children, families and adults, adapting programme formats to audience and accessibility needs.",
       "links": [
         {
           "slug": "ssm-learning",
           "label": "Learning Programmes"
-        },
+        }
+      ]
+    },
+    {
+      "period": "January 2025–September 2026",
+      "title": "Sakıp Sabancı Museum",
+      "role": "Events Department · Assistant Expert",
+      "description": "Coordinated public programmes including Müzede Sahne, Müzede Suare, Müzede Yoga, artist talks and exhibition-related performances. Managed artist and technical team liaison, scheduling, rehearsals, backstage operations, audience flow, contracts, procurement, travel and documentation across departments.",
+      "links": [
         {
           "slug": "muzede-sahne",
           "label": "Müzede Sahne"
@@ -21,11 +29,11 @@
         },
         {
           "slug": "yoko-ono",
-          "label": "Yoko Ono"
+          "label": "Yoko Ono: Insound and Instructure"
         },
         {
           "slug": "suzanne-lacy",
-          "label": "Suzanne Lacy"
+          "label": "Suzanne Lacy: Exhibition-related Performances"
         }
       ]
     },
@@ -164,8 +172,8 @@
     }
   ],
   "projectSummaries": {
-    "yoko-ono": "Coordinated production, performers, rehearsals, budgets and contracts for Sky Piece to Jesus Christ and Bag Piece, and archived participant contributions to Arising.",
-    "suzanne-lacy": "Assisted director Ayşe Draz in the realisation of Silent Questions and archived nearly 500 questions collected during the exhibition.",
+    "yoko-ono": "Coordinated the production of exhibition-related performances Sky Piece to Jesus Christ and Bag Piece, including performers, rehearsals, budgets and contracts, and archived participant contributions to Arising.",
+    "suzanne-lacy": "Contributed to the realisation of Silent Questions, presented within Suzanne Lacy’s exhibition Birlikte/Togæther, assisting director Ayşe Draz and archiving nearly 500 visitor questions.",
     "muzede-sahne": "Contributed to programme coordination and production across the 2025 and 2026 editions.",
     "ssm-learning": "Developed exhibition-related learning programmes, creative workshops, educational materials and participatory experiences for different audiences.",
     "keter-lilik": "Contributed to a CultureCIVIC-supported participatory art project in Hemşin through play-based facilitation, participant engagement and space-holding.",
@@ -174,5 +182,9 @@
     "unbound-academy": "Co-developed an interdisciplinary public programme on contemporary art, ecology, social inquiry and collective learning. Coordinated speakers, production and audience engagement; contributors included Hande Paker, Sezai Ozan Zeybek, Fikret Adaman, Cevdet Erek, Çisel Karacabe, Utku Güven and nomorelies.",
     "obur-sonsuza-kadar": "Supported the realisation of the theatre production as assistant director.",
     "bogazi-izledim": "Supported production and on-site delivery within Sakıp Sabancı Museum’s cultural programme."
+  },
+  "projectTitles": {
+    "yoko-ono": "Yoko Ono: Insound and Instructure",
+    "suzanne-lacy": "Suzanne Lacy: Exhibition-related Performances"
   }
 }

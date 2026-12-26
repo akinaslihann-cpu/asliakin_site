@@ -42,7 +42,7 @@ permalink: /cv/
         <li class="cv-record">
           <div class="cv-date">{{ p.data.period or '' }}</div>
           <div class="cv-record-body">
-            <h3>{{ projectLink(p.fileSlug, p.data.title) }}</h3>
+            <h3>{{ projectLink(p.fileSlug, resume.projectTitles[p.fileSlug] or p.data.title) }}</h3>
             <p class="cv-role">{{ p.data.role }}{% if p.data.institution or p.data.venue %} · {{ p.data.institution or p.data.venue }}{% endif %}</p>
             {% if resume.projectSummaries[p.fileSlug] %}<p class="cv-description">{{ resume.projectSummaries[p.fileSlug] }}</p>{% endif %}
             {% set kids = all | childrenOf(p.fileSlug) %}
