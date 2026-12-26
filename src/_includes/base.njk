@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{%- set t = title or site.name %}
-<title>{% if t == site.name %}{{ t }}{% else %}{{ t }} | {{ site.name }}{% endif %}</title>
+{%- set brand = site.display_name or site.name %}
+{%- set t = title or brand %}
+<title>{% if t == brand %}{{ t }}{% else %}{{ t }} | {{ brand }}{% endif %}</title>
 <meta name="description" content="{{ (subtitle + '. ' + (role or '')) if parent or diagram else (description or site.description) }}">
 <meta property="og:title" content="{{ t }}">
 <meta property="og:type" content="website">
@@ -21,7 +22,7 @@
 <body{% if background %} class="tinted" style="--paper:{{ background }}"{% endif %}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd">
-  <a class="brand" href="/">{{ site.name }}</a>
+  <a class="brand" href="/">{{ brand }}</a>
   <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main">
     {%- for n in nav %}

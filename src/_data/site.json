@@ -4,5 +4,9 @@
   "email": "akin.aslihann@gmail.com",
   "instagram": "",
   "city": "Istanbul",
-  "coordinates": ["41.076° N", "29.058° E"]
+  "coordinates": [
+    "41.076° N",
+    "29.058° E"
+  ],
+  "display_name": "Aslı Akın"
 }
