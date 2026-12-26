@@ -23,7 +23,7 @@ permalink: /cv/
 {% endmacro %}
 <div class="pg top cv-page">
   <header class="cv-heading">
-    <div><p class="cv-kicker">Aslıhan Akın / Istanbul, Türkiye</p><h1>CV</h1><p class="sub">{{ subtitle }}</p></div>
+    <div><p class="cv-kicker">Curriculum Vitae / Istanbul, Türkiye</p><h1>{{ site.name }}</h1><p class="sub">{{ subtitle }}</p><p class="cv-contact"><a href="mailto:{{ site.email }}">{{ site.email }}</a> · Istanbul, Türkiye</p></div>
     <button type="button" class="cv-print" onclick="window.print()">Print / Save PDF ↗</button>
   </header>
   <p class="cv-profile">{{ resume.profile }}</p>
@@ -38,13 +38,13 @@ permalink: /cv/
     <h2><small>02</small> Selected Cultural Projects</h2>
     <p class="cv-section-note">Project titles link to the Cultural Work archive where documentation is available.</p>
     <ul class="cv-records">
-      {% set ordered = collections.work | cv %}
       {% for p in collections.work %}
         <li class="cv-record">
           <div class="cv-date">{{ p.data.period or '' }}</div>
           <div class="cv-record-body">
             <h3>{{ projectLink(p.fileSlug, p.data.title) }}</h3>
             <p class="cv-role">{{ p.data.role }}{% if p.data.institution or p.data.venue %} · {{ p.data.institution or p.data.venue }}{% endif %}</p>
+            {% if resume.projectSummaries[p.fileSlug] %}<p class="cv-description">{{ resume.projectSummaries[p.fileSlug] }}</p>{% endif %}
             {% set kids = all | childrenOf(p.fileSlug) %}
             {% if kids.length %}<div class="cv-related">{% for k in kids %}{{ projectLink(k.fileSlug,k.data.tab or k.data.title) }}{% endfor %}</div>{% endif %}
           </div>
@@ -55,7 +55,7 @@ permalink: /cv/
   </section>
   <section class="cv-section" id="education"><h2><small>03</small> Education &amp; Professional Development</h2><ul class="cv-records">{% for e in resume.education %}{{ experienceRow(e) }}{% endfor %}</ul></section>
   <section class="cv-section" id="community"><h2><small>04</small> Community &amp; Volunteer Work</h2><ul class="cv-records">{% for e in resume.community %}{{ experienceRow(e) }}{% endfor %}</ul></section>
-  <section class="cv-section" id="writing"><h2><small>05</small> Selected Writing, Press &amp; Media</h2><ul class="cv-records">{% for e in resume.writing %}{{ experienceRow(e) }}{% endfor %}</ul><div class="cv-press">{% for e in resume.press %}{{ projectLink(e.slug,e.title) }}{% endfor %}</div></section>
-  <section class="cv-section" id="skills"><h2><small>06</small> Languages &amp; Digital Skills</h2><div class="cv-skills">{% for g in resume.skills %}<div><h3>{{ g.title }}</h3><ul>{% for item in g.items %}<li>{{ item }}</li>{% endfor %}</ul></div>{% endfor %}</div></section>
+  <section class="cv-section" id="writing"><h2><small>05</small> Selected Writing, Press &amp; Media</h2><ul class="cv-records">{% for e in resume.writing %}{{ experienceRow(e) }}{% endfor %}</ul><div class="cv-press">{% for e in resume.press %}{% if e.url %}<a href="{{ e.url }}" target="_blank" rel="noopener">{{ e.title }} ↗</a>{% else %}{{ projectLink(e.slug,e.title) }}{% endif %}{% endfor %}</div></section>
+  <section class="cv-section" id="skills"><h2><small>06</small> Languages &amp; Digital Skills</h2><div class="cv-skills">{% for g in resume.skills %}<div><h3>{{ g.title }}</h3><ul>{% for item in g["items"] %}<li>{{ item }}</li>{% endfor %}</ul></div>{% endfor %}</div></section>
   <footer class="cv-footer"><span>Aslıhan Akın · Istanbul</span><a href="/contact/">Contact ↗</a></footer>
 </div>

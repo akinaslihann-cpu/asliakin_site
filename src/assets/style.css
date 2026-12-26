@@ -410,3 +410,7 @@ main { container-type: inline-size; position: relative; }
   .cv-page .sub { font-size: 12pt; }
   @page { margin: 15mm; }
 }
+
+.cv-contact { font-size: 12px; margin-top: 12px; color: var(--muted); }
+.cv-contact a:hover { text-decoration: underline; }
+@media print { .cv-contact { font-size: 10pt; color: black; } .cv-kicker { margin-bottom: 8pt; } .cv-heading h1 { font-size: 38pt; } }
