@@ -1,0 +1,166 @@
+{
+  "profile": "Cultural programmer and arts producer with a background in Sociology and experience across museums, international festivals and independent arts initiatives. My work focuses on cultural programming, museum learning, artistic production, institutional partnerships and participatory public programmes.",
+  "experience": [
+    {
+      "period": "2025–Present",
+      "title": "Sakıp Sabancı Museum",
+      "role": "Learning Department · Assistant Expert",
+      "description": "Currently developing exhibition-related learning programmes, creative workshops, educational materials and participatory experiences. Previously worked in the museum’s Events Department, coordinating public programmes, artist and technical teams, rehearsals, contracts, procurement, travel and on-site production.",
+      "links": [
+        {
+          "slug": "ssm-learning",
+          "label": "Learning Programmes"
+        },
+        {
+          "slug": "muzede-sahne",
+          "label": "Müzede Sahne"
+        },
+        {
+          "slug": "muzede-suare",
+          "label": "Müzede Suare"
+        },
+        {
+          "slug": "yoko-ono",
+          "label": "Yoko Ono"
+        },
+        {
+          "slug": "suzanne-lacy",
+          "label": "Suzanne Lacy"
+        }
+      ]
+    },
+    {
+      "slug": "improdancefest",
+      "description": "International dance and improvisation festival bringing together around 200 artists from 39 countries. Coordinated programming, artist liaison, partnerships, budgets, travel and production logistics."
+    },
+    {
+      "slug": "danish-cultural-institute",
+      "description": "Supported programme administration, partner communication and the delivery of cultural and educational programmes at SALT Galata."
+    },
+    {
+      "period": "2024",
+      "title": "ZFA Research, Training & Consultancy",
+      "role": "Research Intern",
+      "description": "Supported field research, data analysis, reporting and project coordination in collaboration with Istanbul Metropolitan Municipality."
+    },
+    {
+      "period": "2023–2024",
+      "title": "YUVA / HOME, Barın Han",
+      "role": "Co-Director",
+      "description": "Co-directed a CultureCIVIC-funded interdisciplinary exhibition featuring approximately 30 artists, four performances and three open classes. Managed grant administration, budgeting, installation and artist relations.",
+      "links": [
+        {
+          "slug": "na-ctrl",
+          "label": "Exhibition archive"
+        }
+      ]
+    },
+    {
+      "slug": "na-ctrl",
+      "description": "Co-founded an independent arts collective developing exhibitions and interdisciplinary public programmes.",
+      "links": [
+        {
+          "slug": "bounsergi",
+          "label": "BOUNSERGİ"
+        },
+        {
+          "slug": "unbound-academy",
+          "label": "Unbound Academy"
+        }
+      ]
+    },
+    {
+      "period": "2022–2023",
+      "title": "Touch The Floor",
+      "role": "Project Assistant · Müze Gazhane / İBB",
+      "description": "Supported a monthly youth breakdance programme in partnership with Istanbul Metropolitan Municipality, coordinating workshop schedules, participants, facilitators and on-site production."
+    }
+  ],
+  "additional": [
+    {
+      "period": "2022–2025",
+      "title": "Go Towards: Boarding Pass Plus",
+      "role": "International Co-production",
+      "description": "Contributed to an Arearea-led initiative under the Italian Ministry of Culture’s Boarding Pass Plus programme, connecting seven Italian dance companies with partners in seven countries."
+    },
+    {
+      "period": "2023",
+      "title": "Crossing Borders",
+      "role": "Residency & Performance Coordination",
+      "description": "Coordinated a residency and site-specific performance at the Energy Museum with Sanpapié Dance Company, involving three Italian and seven Turkish artists."
+    },
+    {
+      "period": "2022",
+      "title": "Tracing Spaces, Leaving Traces",
+      "role": "Project Director / Co-production",
+      "description": "Co-organised an improvisation lab with Anna Thu Schmidt at Akbank Sanat, supported by Goethe-Institut Istanbul and curated by Ecem Dilan Köse; coordinated the final performance at Taksim Metro."
+    },
+    {
+      "period": "2022",
+      "title": "Scintillae: Seeds of Light Thrown into Chaos",
+      "role": "Project Director / Co-production",
+      "description": "Co-produced a collaborative work with E=mc² Dance Company and MSGSÜ students, with Swedish support; adapted the work for Müze Gazhane through site-specific choreography, lighting and local performer coordination."
+    }
+  ],
+  "education": [
+    {
+      "period": "2018–2024",
+      "title": "Boğaziçi University",
+      "role": "BA in Sociology",
+      "description": "Selected coursework and training: Contemporary Art (Sena Başöz & Merve Ertufan), Contemporary Performance (Onur Karaoğlu), and Expressive Arts (EXA) training led by Aylin Vartanyan."
+    }
+  ],
+  "community": [
+    {
+      "title": "BÜSOS Yeldeğirmeni Creative Arts Project",
+      "role": "Community-based expressive arts",
+      "description": "Supported expressive arts workshops for children in underserved areas."
+    }
+  ],
+  "writing": [
+    {
+      "period": "2025",
+      "title": "Merkez Olarak Çok-Merkezlilik",
+      "role": "Kineo Dergi · Writing"
+    }
+  ],
+  "press": [
+    {
+      "title": "CultureCIVIC · YUVA",
+      "slug": "na-ctrl"
+    },
+    {
+      "title": "ArtDog Istanbul · YUVA",
+      "slug": "na-ctrl"
+    },
+    {
+      "title": "Apaçık Radyo · BOUNSERGİ",
+      "slug": "bounsergi"
+    },
+    {
+      "title": "Artful Living · Öbür Sonsuza Kadar",
+      "slug": "obur-sonsuza-kadar"
+    }
+  ],
+  "skills": [
+    {
+      "title": "Languages",
+      "items": [
+        "Turkish — Native",
+        "English — Fluent",
+        "Spanish — Beginner"
+      ]
+    },
+    {
+      "title": "Digital tools",
+      "items": [
+        "Microsoft Office",
+        "Google Workspace",
+        "Canva",
+        "Adobe Photoshop",
+        "Adobe Premiere Pro",
+        "Procreate"
+      ]
+    }
+  ]
+}

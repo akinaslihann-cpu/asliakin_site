@@ -1,13 +1,61 @@
 ---
 layout: base.njk
 title: CV
-subtitle: Selected roles in cultural work
+subtitle: Cultural Programming / Arts Management / Artistic Production
 permalink: /cv/
 ---
-{%- set c = collections.work | cv %}
-{%- macro row(p) %}<li><a href="{{ p.url }}"><span class="pe">{{ p.data.period | shortPeriod }}</span><span class="ti">{{ p.data.title }}</span><span class="ro">{{ p.data.role }}</span><span class="in">{{ p.data.place or p.data.institution or p.data.venue }}</span><span class="ar" aria-hidden="true">→</span></a></li>{% endmacro %}
-<div class="pg top"><h1>CV</h1><p class="sub">{{ subtitle }}</p>
-<ul class="rows cv">{% for p in c.dated %}{{ row(p) }}{% endfor %}</ul>
-{% if c.rest.length %}<h2 class="grp">Further roles</h2>
-<ul class="rows cv">{% for p in c.rest %}{{ row(p) }}{% endfor %}</ul>{% endif %}
+{% set all = collections.project %}
+{% macro projectLink(slug, label) %}
+  {% set target = all | bySlug(slug) %}
+  {% if target and target.url %}<a class="cv-inline-link" href="{{ target.url }}">{{ label or target.data.title }} <span aria-hidden="true">↗</span></a>{% endif %}
+{% endmacro %}
+{% macro experienceRow(e) %}
+  {% set p = all | bySlug(e.slug) if e.slug else false %}
+  <li class="cv-record">
+    <div class="cv-date">{{ (p.data.period if p else e.period) or '' }}</div>
+    <div class="cv-record-body">
+      <h3>{% if p %}{{ projectLink(e.slug, p.data.title) }}{% else %}{{ e.title }}{% endif %}</h3>
+      <p class="cv-role">{{ p.data.role if p else e.role }}</p>
+      {% if e.description %}<p class="cv-description">{{ e.description }}</p>{% endif %}
+      {% if e.links %}<div class="cv-related">{% for l in e.links %}{{ projectLink(l.slug,l.label) }}{% endfor %}</div>{% endif %}
+    </div>
+  </li>
+{% endmacro %}
+<div class="pg top cv-page">
+  <header class="cv-heading">
+    <div><p class="cv-kicker">Aslıhan Akın / Istanbul, Türkiye</p><h1>CV</h1><p class="sub">{{ subtitle }}</p></div>
+    <button type="button" class="cv-print" onclick="window.print()">Print / Save PDF ↗</button>
+  </header>
+  <p class="cv-profile">{{ resume.profile }}</p>
+  <nav class="cv-jump" aria-label="CV sections">
+    <a href="#experience">01 Experience</a><a href="#projects">02 Projects</a><a href="#education">03 Education</a><a href="#community">04 Community</a><a href="#writing">05 Writing &amp; media</a><a href="#skills">06 Skills</a>
+  </nav>
+  <section class="cv-section" id="experience">
+    <h2><small>01</small> Professional Experience</h2>
+    <ul class="cv-records">{% for e in resume.experience %}{{ experienceRow(e) }}{% endfor %}</ul>
+  </section>
+  <section class="cv-section" id="projects">
+    <h2><small>02</small> Selected Cultural Projects</h2>
+    <p class="cv-section-note">Project titles link to the Cultural Work archive where documentation is available.</p>
+    <ul class="cv-records">
+      {% set ordered = collections.work | cv %}
+      {% for p in collections.work %}
+        <li class="cv-record">
+          <div class="cv-date">{{ p.data.period or '' }}</div>
+          <div class="cv-record-body">
+            <h3>{{ projectLink(p.fileSlug, p.data.title) }}</h3>
+            <p class="cv-role">{{ p.data.role }}{% if p.data.institution or p.data.venue %} · {{ p.data.institution or p.data.venue }}{% endif %}</p>
+            {% set kids = all | childrenOf(p.fileSlug) %}
+            {% if kids.length %}<div class="cv-related">{% for k in kids %}{{ projectLink(k.fileSlug,k.data.tab or k.data.title) }}{% endfor %}</div>{% endif %}
+          </div>
+        </li>
+      {% endfor %}
+      {% for e in resume.additional %}{{ experienceRow(e) }}{% endfor %}
+    </ul>
+  </section>
+  <section class="cv-section" id="education"><h2><small>03</small> Education &amp; Professional Development</h2><ul class="cv-records">{% for e in resume.education %}{{ experienceRow(e) }}{% endfor %}</ul></section>
+  <section class="cv-section" id="community"><h2><small>04</small> Community &amp; Volunteer Work</h2><ul class="cv-records">{% for e in resume.community %}{{ experienceRow(e) }}{% endfor %}</ul></section>
+  <section class="cv-section" id="writing"><h2><small>05</small> Selected Writing, Press &amp; Media</h2><ul class="cv-records">{% for e in resume.writing %}{{ experienceRow(e) }}{% endfor %}</ul><div class="cv-press">{% for e in resume.press %}{{ projectLink(e.slug,e.title) }}{% endfor %}</div></section>
+  <section class="cv-section" id="skills"><h2><small>06</small> Languages &amp; Digital Skills</h2><div class="cv-skills">{% for g in resume.skills %}<div><h3>{{ g.title }}</h3><ul>{% for item in g.items %}<li>{{ item }}</li>{% endfor %}</ul></div>{% endfor %}</div></section>
+  <footer class="cv-footer"><span>Aslıhan Akın · Istanbul</span><a href="/contact/">Contact ↗</a></footer>
 </div>
